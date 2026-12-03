@@ -1,23 +1,40 @@
-export async function sendGymEnquiry(payload) {
-  const endpoint = import.meta.env.VITE_GYM_ENQUIRY_ENDPOINT;
+async function insertEnquiry(table, row) {
+  const projectUrl = import.meta.env.VITE_SUPABASE_URL?.replace(/\\/+$/, "");
+  const publishableKey = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
 
-  if (!endpoint) {
+  if (!projectUrl || !publishableKey) {
     return { sent: false, reason: "not-configured" };
   }
 
-  const response = await fetch(endpoint, {
+  const response = await fetch(`${projectUrl}/rest/v1/${table}`, {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      ...payload,
-      formName: "smart-body-gym-enquiry",
-      submittedAt: new Date().toISOString(),
-    }),
+    headers: {
+      apikey: publishableKey,
+      "Content-Type": "application/json",
+      Prefer: "return=minimal",
+    },
+    body: JSON.stringify(row),
   });
 
   if (!response.ok) {
-    throw new Error("The enquiry could not be sent. Please try again later.");
+    if (response.status === 429) {
+      throw new Error("Too many attempts. Please wait a moment and try again.");
+    }
+    throw new Error("The enquiry could not be submitted. Please try again later.");
   }
 
   return { sent: true };
+}
+
+export async function sendGymEnquiry(payload) {
+  return insertEnquiry("gym_enquiries", {
+    name: payload.name,
+    phone: payload.phone,
+    email: payload.email || null,
+    interest: payload.interest,
+    experience: payload.experience || "",
+    preferred_contact: payload.preferredContact,
+    message: payload.message || "",
+    consent: payload.consent === true,
+  });
 }
