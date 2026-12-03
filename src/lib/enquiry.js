@@ -1,12 +1,12 @@
 async function insertEnquiry(table, row) {
-  const projectUrl = import.meta.env.VITE_SUPABASE_URL?.replace(/\\/+$/, "");
+  const projectUrl = String(import.meta.env.VITE_SUPABASE_URL || "").replace(/\/+$/, "");
   const publishableKey = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
 
   if (!projectUrl || !publishableKey) {
     return { sent: false, reason: "not-configured" };
   }
 
-  const response = await fetch(`${projectUrl}/rest/v1/${table}`, {
+  const response = await fetch(\`\${projectUrl}/rest/v1/\${table}\`, {
     method: "POST",
     headers: {
       apikey: publishableKey,
