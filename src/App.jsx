@@ -202,7 +202,7 @@ function EnquiryForm() {
           <span>I agree that Smart Body Gym may use these details to respond to this enquiry.</span>
         </label>
         <button className="button button-lime form-submit" type="submit" disabled={busy}>
-          {busy ? "Preparing…" : "Prepare my enquiry"} <Arrow />
+          {busy ? "Sending…" : "Send my enquiry"} <Arrow />
         </button>
         <p className="privacy-note">Please avoid including sensitive health information in this form.</p>
         {status && <div className={"form-status status-" + status.type} role={status.type === "error" ? "alert" : "status"}>{status.text}</div>}
