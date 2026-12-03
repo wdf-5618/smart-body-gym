@@ -7,7 +7,7 @@ A responsive gym website built with React and Vite. This first implementation fo
 - Distinctive responsive gym brand layout with mobile navigation.
 - Training programme, membership enquiry and FAQ sections.
 - Membership / coaching enquiry form with client-side validation.
-- Optional integration with a secure endpoint using \`VITE_GYM_ENQUIRY_ENDPOINT\`.
+- Supabase insert-only membership enquiry integration using `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY`.
 - No browser persistence of personal enquiry data.
 - Explicit not-connected state; the form does not claim to send when the endpoint is missing.
 - Semantic sections, keyboard focus states and reduced-motion support.
@@ -16,17 +16,17 @@ A responsive gym website built with React and Vite. This first implementation fo
 
 Requires Node.js 22.12 or newer.
 
-\`\`\`sh
+```sh
 npm install
 npm run dev
-\`\`\`
+```
 
 Production build:
 
-\`\`\`sh
+```sh
 npm run build
 npm run preview
-\`\`\`
+```
 
 ## Enquiry storage (Supabase)
 
@@ -39,11 +39,11 @@ VITE_SUPABASE_PUBLISHABLE_KEY=
 
 Copy `.env.example` to `.env.local` for local development and add the project's publishable key. The key is designed for browser use. The app must never contain a Supabase secret/service-role key.
 
-Row Level Security is enabled. The public role can insert valid gym enquiries only; it cannot read, update or delete submissions. The schema migration is in `supabase/migrations/` and is synchronized across the three website repositories because they share one dedicated Supabase project.
+Row Level Security is enabled. Public visitors can insert valid gym enquiries only; they cannot read, update or delete submissions. Authenticated staff access is scoped through `client_site_admins` and the `gym` site key. The migration is in `supabase/migrations/` and is shared across the three repositories because they use one dedicated Supabase project.
 
-A successful response means the enquiry was stored in Supabase. It does not send an email notification. Without configuration, the form prepares copyable text and explicitly says nothing was sent or stored.
+The gym owner account has not yet been created or assigned, and there is no owner inbox UI or email notification yet. A successful response means the enquiry is stored in Supabase; it does not mean the gym has been notified. Without the environment variables, the form prepares copyable text and explicitly says nothing was sent or stored.
 
-Before public launch, add bot/spam protection, confirm the gym's privacy notice and retention rules, configure authorised staff access to submissions, and verify the contact details and service information.
+Before public launch, invite the gym's authorised staff account, assign its `gym` access, build/test the staff inbox, add bot/spam protection, publish an owner-approved privacy notice and retention policy, and verify the contact details and service information.
 
 ## Owner verification required before public launch
 
