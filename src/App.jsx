@@ -92,10 +92,11 @@ function EnquiryForm() {
       experience: String(fields.get("experience") || "").trim(),
       preferredContact: String(fields.get("preferredContact") || "Phone"),
       message: String(fields.get("message") || "").trim(),
+      consent: fields.get("consent") === "on",
     };
 
-    if (!payload.name || !payload.phone || !payload.interest) {
-      setStatus({ type: "error", text: "Please complete your name, phone number and enquiry topic." });
+    if (!payload.name || !payload.phone || !payload.interest || !payload.consent) {
+      setStatus({ type: "error", text: "Please complete the required fields and confirm that the gym may use your details to reply." });
       return;
     }
 
@@ -196,6 +197,10 @@ function EnquiryForm() {
             <textarea name="message" rows="4" maxLength="600" placeholder="Share your question or the best time to reach you." />
           </label>
         </div>
+        <label className="consent-field">
+          <input type="checkbox" name="consent" required />
+          <span>I agree that Smart Body Gym may use these details to respond to this enquiry.</span>
+        </label>
         <button className="button button-lime form-submit" type="submit" disabled={busy}>
           {busy ? "Preparing…" : "Prepare my enquiry"} <Arrow />
         </button>
