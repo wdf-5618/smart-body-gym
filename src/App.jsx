@@ -108,7 +108,7 @@ function EnquiryForm() {
       if (result.sent) {
         form.reset();
         setDraft("");
-        setStatus({ type: "success", text: "Your enquiry has been sent. Smart Body Gym can follow up using your chosen contact details." });
+        setStatus({ type: "success", text: "Your enquiry was saved successfully. Smart Body Gym has not been notified automatically." });
       } else {
         setDraft([
           "Membership / training enquiry — Smart Body Gym",
