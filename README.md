@@ -28,15 +28,22 @@ npm run build
 npm run preview
 \`\`\`
 
-## Enquiry endpoint
+## Enquiry storage (Supabase)
 
-Copy \`.env.example\` to \`.env.local\` and set the HTTPS endpoint only after the gym owner approves the receiving system:
+The membership enquiry form writes to the dedicated `gym_enquiries` table when the two environment variables below are configured:
 
-\`\`\`env
-VITE_GYM_ENQUIRY_ENDPOINT=
-\`\`\`
+```env
+VITE_SUPABASE_URL=https://ekkidlmvckzakpkexqng.supabase.co
+VITE_SUPABASE_PUBLISHABLE_KEY=
+```
 
-The endpoint should validate and rate-limit requests, prevent spam, and deliver them to an authorised gym mailbox. Never put private API credentials in the frontend.
+Copy `.env.example` to `.env.local` for local development and add the project's publishable key. The key is designed for browser use. The app must never contain a Supabase secret/service-role key.
+
+Row Level Security is enabled. The public role can insert valid gym enquiries only; it cannot read, update or delete submissions. The schema migration is in `supabase/migrations/` and is synchronized across the three website repositories because they share one dedicated Supabase project.
+
+A successful response means the enquiry was stored in Supabase. It does not send an email notification. Without configuration, the form prepares copyable text and explicitly says nothing was sent or stored.
+
+Before public launch, add bot/spam protection, confirm the gym's privacy notice and retention rules, configure authorised staff access to submissions, and verify the contact details and service information.
 
 ## Owner verification required before public launch
 
