@@ -27,6 +27,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .skip-link:focus { transform: translateY(0); }
 .site-header { height: 78px; position: relative; z-index: 10; background: var(--dark); color: var(--white); border-bottom: 1px solid rgba(255,255,255,.11); }
 .header-inner, .footer-inner { width: min(1190px, calc(100% - 48px)); height: 100%; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; }
+.header-brand-group { display: flex; align-items: center; gap: 16px; min-width: 0; }
+.staff-access-trigger { font-size: 11px; white-space: nowrap; }
 .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; }
 .brand-symbol { width: 37px; height: 37px; display: flex; align-items: center; justify-content: center; gap: 3px; border: 1px solid rgba(217,255,85,.55); transform: skew(-8deg); }
 .brand-symbol i { display: block; width: 5px; background: var(--lime); }
