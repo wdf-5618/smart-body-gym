@@ -17,18 +17,24 @@ function Arrow() {
   );
 }
 
-function Header() {
+function Header({ showStaff, setShowStaff }) {
   const [open, setOpen] = useState(false);
   return (
     <header className="site-header">
       <div className="header-inner">
-        <a className="brand" href="#top" aria-label="Smart Body Gym home">
-          <span className="brand-symbol" aria-hidden="true">
-            <i /><i /><i />
-          </span>
-          <span className="brand-name">SMART<span>BODY</span><button className="staff-access-trigger" type="button" onClick={() => setShowStaff((value) => !value)}>{showStaff ? "Close staff access" : "Staff access"}</button>
-          <small>GYM</small></span>
-        </a>
+        <div className="header-brand-group">
+          <a className="brand" href="#top" aria-label="Smart Body Gym home">
+            <span className="brand-symbol" aria-hidden="true">
+              <i /><i /><i />
+            </span>
+            <span className="brand-name">SMART<span>BODY</span>
+              <small>GYM</small>
+            </span>
+          </a>
+          <button className="staff-access-trigger" type="button" aria-expanded={showStaff} onClick={() => setShowStaff((value) => !value)}>
+            {showStaff ? "Close staff access" : "Staff access"}
+          </button>
+        </div>
         <button
           className="menu-toggle"
           type="button"
@@ -231,7 +237,7 @@ function App() {
         <strong>DEMO PREVIEW ONLY</strong>
         <span>Sample business details, programmes, menu items, prices and contacts. Not approved for real customer use.</span>
       </div>
-      <Header />
+      <Header showStaff={showStaff} setShowStaff={setShowStaff} />
       <main id="main">
         <section className="hero">
           <div className="hero-grid" aria-hidden="true" />
