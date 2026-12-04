@@ -60,3 +60,8 @@ Opening hours, actual address, contact number, email, facilities, available prog
 - [ ] Confirm official contact channels and approved imagery.
 - [ ] Configure and test secure enquiry delivery.
 - [ ] Run browser tests with verified business content.
+
+
+## Demo preview and staff inbox
+
+See [STAFF-ACCESS-AND-DEMO.md](./STAFF-ACCESS-AND-DEMO.md) for the sample-data notice, staff sign-in setup, owner assignment SQL and remaining production prerequisites. The public-facing preview is deliberately marked DEMO PREVIEW ONLY. Do not remove that banner or use its sample business data until the owner approves the replacement information.
