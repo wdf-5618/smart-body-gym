@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { gym } from "./content.js";
 import { sendGymEnquiry } from "./lib/enquiry.js";
+import StaffInbox from "./components/StaffInbox.jsx";
 
 const navigation = [
   ["Training", "#training"],
@@ -25,7 +26,8 @@ function Header() {
           <span className="brand-symbol" aria-hidden="true">
             <i /><i /><i />
           </span>
-          <span className="brand-name">SMART<span>BODY</span><small>GYM</small></span>
+          <span className="brand-name">SMART<span>BODY</span><button className="staff-access-trigger" type="button" onClick={() => setShowStaff((value) => !value)}>{showStaff ? "Close staff access" : "Staff access"}</button>
+          <small>GYM</small></span>
         </a>
         <button
           className="menu-toggle"
@@ -56,6 +58,7 @@ function ProgrammeCard({ item }) {
         <strong aria-hidden="true">{item.symbol}</strong>
       </div>
       <h3>{item.title}</h3>
+      {item.priceLabel && <strong className="membership-price">{item.priceLabel}</strong>}
       <p>{item.description}</p>
       <a href="#enquire" className="card-link">Ask about this <Arrow /></a>
     </article>
@@ -220,9 +223,14 @@ function EnquiryForm() {
 
 function App() {
   const [activeFaq, setActiveFaq] = useState(0);
+  const [showStaff, setShowStaff] = useState(false);
 
   return (
     <div id="top" className="app-shell">
+      <div className="demo-preview-banner" role="note">
+        <strong>DEMO PREVIEW ONLY</strong>
+        <span>Sample business details, programmes, menu items, prices and contacts. Not approved for real customer use.</span>
+      </div>
       <Header />
       <main id="main">
         <section className="hero">
@@ -295,7 +303,7 @@ function App() {
               <span className="eyebrow">MAKE YOUR NEXT MOVE</span>
               <h2>Membership, coaching<br />and your first visit.</h2>
             </div>
-            <p>Membership types, current rates, opening hours and class times need to be confirmed by the gym. Ask the team for up-to-date information before planning a visit.</p>
+            <p>The amounts below are illustrative sample prices for this preview only. The gym must confirm every rate, term and schedule before publication.</p>
           </div>
           <div className="membership-grid">
             {gym.membership.map((item) => <MembershipCard item={item} key={item.title} />)}
@@ -336,14 +344,18 @@ function App() {
               <h2>Your goals.<br /><em>Your next step.</em></h2>
               <p>Tell Smart Body Gym what you're looking for. The team can explain current membership options and arrange the next step.</p>
               <div className="contact-placeholder">
-                <span>SB / GYM</span>
-                <p>Official address, phone, opening hours and social links will be added after owner confirmation.</p>
+                <span>DEMO CONTACT DETAILS</span>
+                <p><b>Address:</b> {gym.contact.address}</p>
+                <p><b>Phone:</b> {gym.contact.phone}</p>
+                <p><b>Email:</b> {gym.contact.email}</p>
+                <p><b>Hours:</b> {gym.contact.openingHours}</p>
               </div>
             </div>
             <EnquiryForm />
           </div>
         </section>
       </main>
+      {showStaff && <StaffInbox siteKey="gym" table="gym_enquiries" siteName="Smart Body Gym" fields={[{"key":"created_at","label":"Submitted"},{"key":"name","label":"Name"},{"key":"phone","label":"Phone"},{"key":"email","label":"Email"},{"key":"interest","label":"Interest"},{"key":"experience","label":"Experience"},{"key":"preferred_contact","label":"Preferred contact"},{"key":"message","label":"Message"}]} />}
       <footer className="site-footer">
         <div className="footer-inner">
           <a href="#top" className="footer-brand">SMART<span>BODY</span> GYM</a>
